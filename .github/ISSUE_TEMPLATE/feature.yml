@@ -1,0 +1,54 @@
+name: Feature request
+description: A capability, a hardening step or a test the lab is missing
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Firmware (esp32-node01)
+        - Broker configuration (broker/)
+        - OTA flow
+        - Certificate or key handling
+        - Test harness
+        - Documentation and threat model
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is missing today
+      description: Name the failure the lab cannot demonstrate or defend against yet.
+      placeholder: |
+        A stolen device key can be used from any machine, because the broker only
+        checks the certificate. There is no test that shows what that costs.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What it should do
+    validations:
+      required: false
+  - type: dropdown
+    id: stride
+    attributes:
+      label: Which STRIDE category does it address
+      options:
+        - Spoofing
+        - Tampering
+        - Repudiation
+        - Information disclosure
+        - Denial of service
+        - Elevation of privilege
+        - Not applicable
+    validations:
+      required: false
+  - type: textarea
+    id: test
+    attributes:
+      label: How would the test prove it works
+      description: The attack script or the test that should fail before the change and pass after it.
+    validations:
+      required: false

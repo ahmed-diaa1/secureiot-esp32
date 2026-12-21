@@ -1,0 +1,66 @@
+name: Bug report
+description: The node, the broker setup, the OTA server or the tests misbehave
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This repository is a lab, not a product. Do not paste a private key, a real
+        certificate or a password into an issue. Throwaway certificates from
+        `scripts/gen-certs.sh` are the only ones that belong here.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Firmware (esp32-node01)
+        - Broker configuration (broker/)
+        - OTA server or manifest (scripts/ota_server.py, scripts/make_manifest.py)
+        - Certificate generation (scripts/gen-certs.*)
+        - Test harness (tests/, tools/)
+        - Node-RED flow
+        - CI (.github/workflows, ci/)
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: The behaviour you got, and the behaviour the README or the threat model says you should get.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the commands, in order, and whether you used the throwaway certificates.
+      placeholder: |
+        1. bash scripts/gen-certs.sh esp32-node-01 127.0.0.1
+        2. python3 scripts/embed_certs.py --device esp32-node-01
+        3. arduino-cli compile --fqbn esp32:esp32:esp32 esp32-node01
+        4. python tests/run_tests.py
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Board, ESP32 core and Python versions
+      placeholder: ESP32 DevKit v1, esp32 core 3.0.7, Python 3.11.4
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Serial or broker log
+      description: The lines around the failure, with the timestamp and the MQTT return code if there is one.
+      render: shell
+    validations:
+      required: false
+  - type: textarea
+    id: security
+    attributes:
+      label: Does this weaken a security property
+      description: If the bug lets a node connect without a certificate, bypass an ACL, replay a command or accept a tampered image, say so here. That is the priority order.
+    validations:
+      required: false
