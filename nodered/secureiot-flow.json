@@ -1,0 +1,357 @@
+[
+  {
+    "id": "tab1",
+    "type": "tab",
+    "label": "SecureIoT",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "uitab1",
+    "type": "ui_tab",
+    "name": "SecureIoT",
+    "icon": "dashboard",
+    "order": 1,
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "grp1",
+    "type": "ui_group",
+    "name": "Live data",
+    "tab": "uitab1",
+    "order": 1,
+    "disp": true,
+    "width": "6",
+    "collapse": false
+  },
+  {
+    "id": "grp2",
+    "type": "ui_group",
+    "name": "Relay",
+    "tab": "uitab1",
+    "order": 2,
+    "disp": true,
+    "width": "6",
+    "collapse": false
+  },
+  {
+    "id": "tls1",
+    "type": "tls-config",
+    "name": "SecureIoT mTLS (dashboard cert)",
+    "cert": "C:\\SecureIoT\\certs\\dashboard.crt",
+    "key": "C:\\SecureIoT\\certs\\dashboard.key",
+    "ca": "C:\\SecureIoT\\certs\\ca.crt",
+    "verifyservercert": true,
+    "servername": "192.168.137.1"
+  },
+  {
+    "id": "brk1",
+    "type": "mqtt-broker",
+    "name": "SecureIoT broker (TLS 8883)",
+    "broker": "192.168.137.1",
+    "port": "8883",
+    "clientid": "nodered-dashboard",
+    "autoConnect": true,
+    "usetls": true,
+    "tls": "tls1",
+    "protocolVersion": "4",
+    "keepalive": "30",
+    "cleansession": true,
+    "usews": false,
+    "reconnectPeriod": "2000"
+  },
+  {
+    "id": "in1",
+    "type": "mqtt in",
+    "z": "tab1",
+    "name": "telemetry",
+    "topic": "sensors/esp32-node-01/telemetry",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "brk1",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 1,
+    "x": 140,
+    "y": 100,
+    "wires": [
+      [
+        "fn1"
+      ]
+    ]
+  },
+  {
+    "id": "fn1",
+    "type": "function",
+    "z": "tab1",
+    "name": "split fields",
+    "func": "// keep the last reading and hand it to the gauges\nconst d = msg.payload || {};\nflow.set('lastTemp', d.temp);\nreturn [{ payload: d.temp, topic: 'temp' }, { payload: d.hum, topic: 'hum' }];\n",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 360,
+    "y": 100,
+    "wires": [
+      [
+        "g1"
+      ],
+      [
+        "g2"
+      ]
+    ]
+  },
+  {
+    "id": "g1",
+    "type": "ui_gauge",
+    "z": "tab1",
+    "name": "Temperature",
+    "group": "grp1",
+    "order": 1,
+    "width": "6",
+    "height": "4",
+    "gtype": "gage",
+    "title": "Temperature",
+    "label": "\u00b0C",
+    "format": "{{value}}",
+    "min": 0,
+    "max": "50",
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "x": 600,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "g2",
+    "type": "ui_gauge",
+    "z": "tab1",
+    "name": "Humidity",
+    "group": "grp1",
+    "order": 2,
+    "width": "6",
+    "height": "4",
+    "gtype": "donut",
+    "title": "Humidity",
+    "label": "%",
+    "format": "{{value}}",
+    "min": 0,
+    "max": "100",
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "x": 600,
+    "y": 180,
+    "wires": []
+  },
+  {
+    "id": "ch1",
+    "type": "ui_chart",
+    "z": "tab1",
+    "name": "History",
+    "group": "grp1",
+    "order": 3,
+    "width": "12",
+    "height": "6",
+    "label": "temperature / humidity",
+    "chartType": "line",
+    "legend": "true",
+    "xformat": "HH:mm:ss",
+    "yformat": "0.0",
+    "nodata": "waiting for data",
+    "interpolate": "linear",
+    "ymin": "0",
+    "ymax": "100",
+    "removeOlder": "1",
+    "removeOlderPoints": "",
+    "removeOlderUnit": "3600",
+    "x": 600,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "in2",
+    "type": "mqtt in",
+    "z": "tab1",
+    "name": "device state",
+    "topic": "devices/esp32-node-01/state",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "brk1",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 1,
+    "x": 140,
+    "y": 420,
+    "wires": [
+      [
+        "fn2"
+      ]
+    ]
+  },
+  {
+    "id": "fn2",
+    "type": "function",
+    "z": "tab1",
+    "name": "readable ack",
+    "func": "// turn the node's answer into one readable line for the dashboard\nconst d = msg.payload || {};\nconst ok = d.ok === true;\nmsg.payload = (ok ? 'OK  ' : 'REFUSED  ') + (d.reason || '') +\n              '   relay=' + d.relay + '   seq=' + d.seq + '   last_seq=' + d.last_seq;\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 360,
+    "y": 420,
+    "wires": [
+      [
+        "tx1"
+      ]
+    ]
+  },
+  {
+    "id": "tx1",
+    "type": "ui_text",
+    "z": "tab1",
+    "name": "last answer",
+    "group": "grp2",
+    "order": 1,
+    "width": "12",
+    "height": "2",
+    "x": 600,
+    "y": 420,
+    "wires": []
+  },
+  {
+    "id": "sw1",
+    "type": "ui_switch",
+    "z": "tab1",
+    "name": "Relay",
+    "group": "grp2",
+    "order": 2,
+    "width": "6",
+    "height": "2",
+    "label": "relay",
+    "tooltip": "",
+    "passthru": false,
+    "payload": "",
+    "payloadOn": "true",
+    "payloadOff": "false",
+    "x": 140,
+    "y": 540,
+    "wires": [
+      [
+        "fn3"
+      ]
+    ]
+  },
+  {
+    "id": "fn3",
+    "type": "function",
+    "z": "tab1",
+    "name": "build command (seq + ts)",
+    "func": "// the node refuses commands without seq and ts (replay protection),\n// so the dashboard builds them fresh on every click\nconst now = Math.floor(Date.now() / 1000);\nconst body = { seq: now, ts: now, cmd: 'relay', state: msg.payload === true ? 1 : 0 };\nmsg.payload = JSON.stringify(body);\nflow.set('lastCommand', msg.payload);\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 360,
+    "y": 540,
+    "wires": [
+      [
+        "out1"
+      ]
+    ]
+  },
+  {
+    "id": "out1",
+    "type": "mqtt out",
+    "z": "tab1",
+    "name": "cmd",
+    "topic": "devices/esp32-node-01/cmd",
+    "qos": "1",
+    "retain": "false",
+    "broker": "brk1",
+    "x": 620,
+    "y": 540,
+    "wires": []
+  },
+  {
+    "id": "inj1",
+    "type": "inject",
+    "z": "tab1",
+    "name": "replay last command",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 660,
+    "wires": [
+      [
+        "fn4"
+      ]
+    ]
+  },
+  {
+    "id": "fn4",
+    "type": "function",
+    "z": "tab1",
+    "name": "resend identical bytes",
+    "func": "// attack demo: send the exact same frame again -> the node answers\n// {\"ok\":false,\"reason\":\"replay\"}\nconst last = flow.get('lastCommand');\nif (!last) { node.warn('no command sent yet'); return null; }\nmsg.payload = last;\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 380,
+    "y": 660,
+    "wires": [
+      [
+        "out2"
+      ]
+    ]
+  },
+  {
+    "id": "out2",
+    "type": "mqtt out",
+    "z": "tab1",
+    "name": "replay to cmd",
+    "topic": "devices/esp32-node-01/cmd",
+    "qos": "1",
+    "retain": "false",
+    "broker": "brk1",
+    "x": 640,
+    "y": 660,
+    "wires": []
+  }
+]

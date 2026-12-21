@@ -1,0 +1,28 @@
+$ python tests/run_tests.py
+[test] broker up on 127.0.0.1:8883 (mTLS required)
+
+[broker] tls handshake refused: PEER_DID_NOT_RETURN_A_CERTIFICATE
+PASS  a client without a certificate is refused at the handshake
+[broker] connect esp32-node-01 (esp32-node-01)
+[broker] esp32-node-01 subscribes devices/esp32-node-01/cmd
+[broker] esp32-node-01 -> devices/esp32-node-01/status (6 bytes)
+[broker] connect dashboard (dashboard)
+[broker] dashboard subscribes devices/esp32-node-01/state
+[broker] DENY subscribe dashboard -> devices/esp32-node-01/telemetry
+[broker] dashboard -> devices/esp32-node-01/cmd (52 bytes)
+[broker] esp32-node-01 -> devices/esp32-node-01/state (105 bytes)
+PASS  an authenticated command is executed
+[broker] connect dashboard (dashboard)
+[broker] dashboard subscribes devices/esp32-node-01/state
+[broker] dashboard -> devices/esp32-node-01/cmd (72 bytes)
+[broker] esp32-node-01 -> devices/esp32-node-01/state (106 bytes)
+[broker] dashboard -> devices/esp32-node-01/cmd (72 bytes)
+[broker] esp32-node-01 -> devices/esp32-node-01/state (88 bytes)
+PASS  the same command sent twice is refused as a replay
+[broker] connect dashboard (dashboard)
+[broker] DENY publish dashboard -> sensors/esp32-node-02/telemetry (closing connection)
+[broker] dashboard closed: acl-denied
+PASS  the ACL blocks a publish outside the certificate scope
+[broker] esp32-node-01 closed: eof
+
+4/4 checks passed

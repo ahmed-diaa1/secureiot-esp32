@@ -1,0 +1,11 @@
+$ python tests/test_ota_server.py
+127.0.0.1 - - [21/Dec/2026 03:22:09] "GET /manifest.json HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 03:22:09] "GET /firmware/esp32-node-01-1.1.0.bin HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 03:22:09] "GET /firmware/esp32-node-01-1.1.0.bin HTTP/1.1" 200 -
+manifest served over TLS: v1.1.0 1136016 bytes
+image hash: c5fd45b4084cbf0f27334a22376480cea3c317a6ce07da72924831142278cf81
+[tamper] served /firmware/esp32-node-01-1.1.0.bin with one byte flipped
+tampered hash: 5a8d390d7f6d1df6f1a97e8a5581da98f86236c6889d43195f1f49fc9f6b35de
+PASS  HTTPS served with the certificate signed by our CA
+PASS  served image matches the manifest SHA-256
+PASS  a tampered image no longer matches (device would reject it)

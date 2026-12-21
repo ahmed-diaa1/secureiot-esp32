@@ -1,0 +1,23 @@
+$ ls certs/
+README.md
+ca.crt
+ca.key
+dashboard.crt
+dashboard.key
+esp32-node-01.crt
+esp32-node-01.key
+server.crt
+server.key
+
+$ openssl verify -CAfile certs/ca.crt certs/server.crt certs/esp32-node-01.crt certs/dashboard.crt
+certs/server.crt: OK
+certs/esp32-node-01.crt: OK
+certs/dashboard.crt: OK
+
+$ openssl x509 -in certs/esp32-node-01.crt -noout -subject -issuer -ext extendedKeyUsage,subjectAltName
+subject=C = EG, O = SecureIoT Lab, CN = esp32-node-01
+issuer=C = EG, ST = Cairo, L = Cairo, O = SecureIoT Lab, CN = SecureIoT-Lab Root CA
+X509v3 Extended Key Usage: 
+    TLS Web Client Authentication
+X509v3 Subject Alternative Name: 
+    DNS:esp32-node-01

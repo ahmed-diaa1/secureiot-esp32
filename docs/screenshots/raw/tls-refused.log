@@ -1,0 +1,21 @@
+$ openssl s_client -connect 127.0.0.1:8899 -CAfile certs/ca.crt < /dev/null
+Can't use SSL_get_servername
+depth=1 C = EG, ST = Cairo, L = Cairo, O = SecureIoT Lab, CN = SecureIoT-Lab Root CA
+verify return:1
+depth=0 C = EG, O = SecureIoT Lab, CN = secureiot-broker
+verify return:1
+CONNECTED(00000004)
+---
+Certificate chain
+ 0 s:C = EG, O = SecureIoT Lab, CN = secureiot-broker
+   i:C = EG, ST = Cairo, L = Cairo, O = SecureIoT Lab, CN = SecureIoT-Lab Root CA
+   a:PKEY: rsaEncryption, 2048 (bit); sigalg: RSA-SHA256
+   v:NotBefore: Dec 20 20:31:14 2026 GMT; NotAfter: Mar 24 20:31:14 2029 GMT
+ 1 s:C = EG, ST = Cairo, L = Cairo, O = SecureIoT Lab, CN = SecureIoT-Lab Root CA
+   i:C = EG, ST = Cairo, L = Cairo, O = SecureIoT Lab, CN = SecureIoT-Lab Root CA
+   a:PKEY: rsaEncryption, 2048 (bit); sigalg: RSA-SHA256
+   v:NotBefore: Dec 20 20:31:14 2026 GMT; NotAfter: Dec 17 20:31:14 2036 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIID7zCCAtegAwIBAgIUFimaDyAu5XGXSXOGIJDB9EK8/n0wDQYJKoZIhvcNAQEL

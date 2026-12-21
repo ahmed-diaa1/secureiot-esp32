@@ -1,0 +1,2 @@
+127.0.0.1 - - [21/Dec/2026 03:22:01] "GET /manifest.json HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 03:22:01] "GET /firmware/esp32-node-01-1.1.0.bin HTTP/1.1" 200 -

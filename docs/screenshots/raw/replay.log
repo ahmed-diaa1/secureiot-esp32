@@ -1,0 +1,18 @@
+
+[broker] connect esp32-node-01 (esp32-node-01)
+[broker] esp32-node-01 subscribes devices/esp32-node-01/cmd
+[broker] esp32-node-01 -> devices/esp32-node-01/status (6 bytes)
+[broker] connect dashboard (dashboard)
+[broker] dashboard subscribes devices/esp32-node-01/state
+[broker] dashboard -> devices/esp32-node-01/cmd (72 bytes)
+[broker] esp32-node-01 -> devices/esp32-node-01/state (106 bytes)
+[broker] dashboard -> devices/esp32-node-01/cmd (72 bytes)
+[broker] esp32-node-01 -> devices/esp32-node-01/state (88 bytes)
+$ python tools/replay_command.py --host 192.168.137.1
+1) first send   -> {"seq": 1797816142, "ts": 1797816142, "cmd": "relay", "state": "toggle"}
+   <- devices/esp32-node-01/state  {"ok": true, "reason": "relay", "seq": 1797816142, "last_seq": 1797816142, "relay": 1, "ver": "1.0.0-sim"}
+2) replay, identical bytes -> {"seq": 1797816142, "ts": 1797816142, "cmd": "relay", "state": "toggle"}
+   <- devices/esp32-node-01/state  {"ok": false, "reason": "replay", "seq": 1797816142, "last_seq": 1797816142, "relay": 1}
+
+RESULT: replay protection works (first command ran, replay refused)
+

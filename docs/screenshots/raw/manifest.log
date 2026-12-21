@@ -1,0 +1,6 @@
+$ python scripts/make_manifest.py --bin esp32-node01/build/esp32.esp32.esp32/esp32-node01.ino.bin --version 1.1.0
+image   : ota/firmware/esp32-node-01-1.1.0.bin (1136016 bytes)
+sha256  : c5fd45b4084cbf0f27334a22376480cea3c317a6ce07da72924831142278cf81
+manifest: ota/manifest.json
+
+Now publish the OTA command with:  python tools\send_ota.py
